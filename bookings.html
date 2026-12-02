@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BuddyTrips - Bookings</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<header>
+<img src="{{ url_for('static', filename='logo.png') }}" alt="BuddyTrips Logo" id="logo" />
+<h1>Bookings</h1>
+<a href="{{ url_for('home') }}" style="color:white;">Back to site</a>
+</header>
+<div class="content">
+<h2>All Bookings ({{ rows|length }})</h2>
+<div class="table-wrap">
+<table class="bookings">
+<tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Package</th><th>Travelers</th><th>Date</th></tr>
+{% for r in rows %}
+<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td><td>{{ r[5] }}</td><td>{{ r[6] }}</td></tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</body>
+</html>

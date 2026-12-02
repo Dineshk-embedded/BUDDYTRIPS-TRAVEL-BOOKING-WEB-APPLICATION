@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BuddyTrips</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<header>
+<img src="{{ url_for('static', filename='logo.png') }}" alt="BuddyTrips Logo" id="logo" />
+<h1>BuddyTrips</h1>
+<div class="language-select">
+<select id="language-dropdown" name="language">
+<option value="en">English</option>
+<option value="es">Spanish</option>
+<option value="fr">French</option>
+<option value="de">German</option>
+</select>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-text">
+Experience More Than Just Travel
+</div>
+</section>
+
+<div class="content">
+<h2>Travel Packages We Offer</h2>
+<div class="services">
+<div class="service">
+<img src="{{ url_for('static', filename='trip2.png') }}" alt="Beach Vacation" />
+<h3>Beach Vacations</h3>
+<p>Relax on some of the world’s most beautiful beaches with all-inclusive packages.</p>
+</div>
+<div class="service">
+<img src="{{ url_for('static', filename='trip3.png') }}" alt="Mountain Hiking" />
+<h3>Mountain Hiking</h3>
+<p>Explore breathtaking mountain trails with expert guides for all skill levels.</p>
+</div>
+<div class="service">
+<img src="{{ url_for('static', filename='trip4.png') }}" alt="City Tours" />
+<h3>City Tours</h3>
+<p>Discover vibrant cities and their culture through our curated city tours.</p>
+</div>
+<div class="service">
+<img src="{{ url_for('static', filename='trip5.png') }}" alt="Complimentary Meals" />
+<h3>Complimentary Meals</h3>
+<p>Enjoy complimentary breakfast every morning on your beach vacation..</p>
+</div>
+<div class="service">
+<img src="{{ url_for('static', filename='trip6.png') }}" alt="group booking" />
+<h3>group booking</h3>
+<p>Groups of 4 enjoy 15% off all trips.Plan your adventure together today!</p>
+</div>
+</div>
+<a href="#book" class="btn-book">Book Your Trip Now</a>
+</div>
+
+{% with messages = get_flashed_messages() %}
+  {% for message in messages %}
+    <div class="flash success">{{ message }}</div>
+  {% endfor %}
+{% endwith %}
+
+<section class="booking" id="book">
+<h2>Book Your Trip</h2>
+<form method="post" action="{{ url_for('book') }}">
+<label for="name">Full name</label>
+<input type="text" id="name" name="name" required />
+
+<label for="email">Email</label>
+<input type="email" id="email" name="email" required />
+
+<label for="phone">Mobile number</label>
+<input type="tel" id="phone" name="phone" placeholder="10-digit number" required />
+
+<label for="package">Package</label>
+<select id="package" name="package" required>
+<option value="Beach Vacations">Beach Vacations</option>
+<option value="Mountain Hiking">Mountain Hiking</option>
+<option value="City Tours">City Tours</option>
+<option value="Complimentary Meals">Complimentary Meals</option>
+<option value="Group Booking">Group Booking</option>
+</select>
+
+<label for="travelers">Number of travelers</label>
+<input type="number" id="travelers" name="travelers" min="1" value="1" required />
+
+<label for="travel_date">Travel date</label>
+<input type="date" id="travel_date" name="travel_date" required />
+
+<button type="submit">Submit Booking</button>
+</form>
+</section>
+
+<footer>
+&copy; 2025 ExploreTrips. All rights reserved.
+</footer>
+</body>
+</html>
